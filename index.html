@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Irem Ergun</title>
+<meta name="claude:search" content="Personal website and portfolio of Irem Ergun, a machine learning researcher. Covers language models, papers, a career timeline, projects, community work and contact links. Bauhaus look: warm paper ground, black outlines, hard shadows and red, yellow and blue shapes, with a tile poster that scrambles and reassembles.">
+<meta name="description" content="Irem Ergun is a machine learning researcher working on large language model post-training, reinforcement learning and federated learning.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--paper:#f4efe8;--sand:#e6dfd5;--white:#fff;--ink:#181818;--yellow:#f8ce46;--red:#d1452f;--blue:#2350e8;--sky:#d5e0ff;
+--head:"Space Grotesk","Helvetica Neue",Arial,sans-serif;--line:2px solid var(--ink)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:67px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--head);font-weight:700;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+h1,h2{text-transform:uppercase}
+h1{font-size:clamp(40px,5.9vw,84px);line-height:.94}
+h2{font-size:clamp(36px,5vw,64px)}
+h3{font-size:24px;letter-spacing:-.02em;line-height:1.15}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:4px}
+a:hover{text-decoration-color:var(--red)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.band{padding:clamp(56px,7vw,104px) max(5vw,18px,calc((100vw - 1240px)/2))}
+.band>h2{margin-bottom:clamp(28px,4vw,52px)}
+.box{background:var(--white);border:var(--line);box-shadow:7px 7px 0 var(--ink)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:var(--line);background:var(--white);color:var(--ink);font:700 16px var(--head);text-decoration:none;box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:none}
+.btn.y{background:var(--yellow)}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px;font-weight:600;font-size:16px}
+.links a{padding:6px 0}
+
+/* header */
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--paper);border-bottom:var(--line);padding:0 max(5vw,18px,calc((100vw - 1240px)/2));height:68px}
+.logo{font:700 22px var(--head);letter-spacing:-.03em;text-decoration:none;white-space:nowrap;display:flex;align-items:baseline;gap:3px}
+.logo i{width:9px;height:9px;border-radius:50%;background:var(--yellow);border:1.5px solid var(--ink)}
+nav{display:flex;gap:clamp(14px,2.4vw,32px);overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;font-weight:600;font-size:16px;text-decoration:none;padding:12px 0;white-space:nowrap}
+nav a:hover{text-decoration:underline;text-decoration-color:var(--red)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(28px,5vw,76px);align-items:center;padding-block:clamp(32px,4.4vw,64px)}
+.hero p.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;margin:28px 0 30px;max-width:33em}
+.hero .acts{display:flex;flex-wrap:wrap;gap:16px}
+figure{margin:0}
+#poster{display:block;width:100%;aspect-ratio:1;background:var(--ink)}
+#poster .t{transition:transform .9s cubic-bezier(.6,0,.2,1)}
+#poster .t rect{fill:none;stroke:var(--ink);stroke-width:3;opacity:0;transition:opacity .4s}
+#poster.mix .t rect{opacity:1}
+#poster.mix .under,#poster:not(.mix) #tiles{visibility:hidden}
+figcaption{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;border-top:var(--line);padding:16px 18px;font-size:15px;line-height:1.45}
+
+/* models */
+.models{background:var(--ink);color:var(--paper)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.model{background:var(--paper);color:var(--ink);display:flex;flex-direction:column}
+.model svg{display:block;width:100%;border-bottom:var(--line)}
+.model div{padding:22px 20px 18px;display:flex;flex-direction:column;gap:12px;flex:1;font-size:16px}
+.model h3{font-size:27px}
+.model .links{margin-top:auto;padding-top:6px}
+
+/* papers */
+.paper{display:grid;grid-template-columns:190px minmax(0,1fr) auto;border-bottom:var(--line)}
+.paper:last-child{border:0}
+.venue{background:var(--c);color:var(--k,var(--ink));border-right:var(--line);padding:22px 20px;font:700 22px/1.1 var(--head);letter-spacing:-.02em}
+.venue span{display:block;font:500 16px/1.4 var(--head);letter-spacing:0;margin-top:4px}
+.paper .m{padding:22px 24px;display:grid;gap:8px;align-content:center}
+.paper .m p{font-size:16px;color:#4a4742}
+.paper .m b{color:var(--ink)}
+.paper .go{padding:22px 24px 22px 0;align-self:center}
+.next{margin-top:34px;max-width:62ch}
+
+/* timeline */
+.time{background:var(--sand);border-block:var(--line)}
+.key{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:22px;font-weight:600;font-size:16px}
+.key span,.kind{display:flex;align-items:center;gap:9px}
+.shape{width:16px;height:16px;flex:none;border:var(--line);background:var(--c)}
+.shape.study{border-radius:50%}
+.shape.teach{border:0;background:none}
+.years{position:relative;height:30px;font:500 15px var(--head)}
+.years span{position:absolute;transform:translateX(-50%)}
+.years span:first-child{transform:none}
+.job{padding-bottom:36px}
+.track{position:relative;height:22px;border-bottom:var(--line);background:repeating-linear-gradient(90deg,#1818182e 0 1px,transparent 1px calc(100%/7))}
+.track i{position:absolute;bottom:-2px;height:18px;border:var(--line);background:var(--c)}
+.job .row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:10px 40px;padding-top:18px}
+.job .when{font-weight:600;font-size:16px;margin-top:6px}
+.job .role{font-size:16px}
+.job li{padding-left:20px;position:relative;max-width:70ch}
+.job li+li{margin-top:8px}
+.job li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;background:var(--ink)}
+
+/* projects */
+.proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.proj article{padding:26px 24px;display:flex;flex-direction:column;gap:12px}
+.proj .links{margin-top:auto}
+.proj .big{grid-column:1/-1;background:var(--yellow);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 48px;align-items:center;padding:clamp(24px,3.4vw,44px)}
+.big h3{font-size:clamp(28px,3.4vw,44px);letter-spacing:-.035em;line-height:1}
+.big>div{display:grid;gap:16px}
+.yr{font:500 16px var(--head)}
+
+/* community */
+.comm{background:var(--blue);color:#fff;border-block:var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.rows li{display:grid;grid-template-columns:minmax(0,12.5em) minmax(0,1fr);gap:4px 24px;padding:14px 0;border-top:2px solid currentColor}
+.rows li:last-child{border-bottom:2px solid currentColor}
+.rows b{font:700 18px/1.4 var(--head)}
+.blog{color:var(--ink);background:var(--yellow)}
+.blog svg{display:block;width:100%;border-bottom:var(--line)}
+.blog div{padding:26px;display:grid;gap:16px;justify-items:start}
+.blog h3{font-size:clamp(32px,3.6vw,46px)}
+
+/* honours */
+.hon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:var(--line);background:var(--ink);gap:2px}
+.hon li{background:var(--c,var(--white));color:var(--k,var(--ink));padding:26px 24px 30px;display:grid;gap:8px;align-content:start}
+.hon p{font-size:16px}
+
+/* footer */
+footer{background:var(--red);color:#fff;border-top:var(--line);position:relative;overflow:hidden}
+footer .in{position:relative;display:grid;gap:30px;max-width:560px}
+footer p{font-size:19px;font-weight:500;max-width:34em}
+footer .acts{display:flex;flex-wrap:wrap;gap:16px}
+.mail{color:var(--ink);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding:16px 18px;max-width:560px}
+.mail a{font:700 clamp(18px,5vw,24px)/1.3 var(--head);letter-spacing:-.02em}
+.dots{display:flex;gap:7px}
+.dots i{width:16px;height:16px;background:var(--ink)}.dots i:nth-child(3n+2){border-radius:50%;background:var(--red)}.dots i:nth-child(3n){background:var(--blue)}
+footer>svg{position:absolute;right:0;bottom:0;height:100%;width:auto}
+
+@media(max-width:1080px){figcaption{grid-template-columns:minmax(0,1fr);justify-items:start}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1180px){footer>svg{display:none}}
+@media(max-width:820px){
+ .proj,.hon{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .two{grid-template-columns:minmax(0,1fr)}
+ .paper{grid-template-columns:132px minmax(0,1fr)}.paper .go{grid-column:2;padding:0 24px 16px}.paper .m{padding-bottom:8px}.venue{grid-row:span 2;padding:20px 14px;font-size:19px}
+ .job .row{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+ body{font-size:16px}
+ header{height:auto;flex-direction:column;align-items:stretch;gap:0;padding-top:10px}
+ html{scroll-padding-top:86px}
+ nav{gap:22px}
+ .hero,.grid4,.proj,.hon,.proj .big{grid-template-columns:minmax(0,1fr)}
+ .box{box-shadow:5px 5px 0 var(--ink)}
+ .paper{grid-template-columns:minmax(0,1fr)}.paper .go{grid-column:1}.venue{border-right:0;border-bottom:var(--line);padding:12px 18px;display:flex;gap:10px;align-items:baseline}.venue span{margin:0}.paper .m{padding:18px 18px 6px}.paper .go{padding:0 18px 16px}
+ .rows li{grid-template-columns:minmax(0,1fr)}
+ .years span:nth-child(even){display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top">Irem Ergun<i></i></a>
+  <nav aria-label="Sections">
+    <a href="#models">Models</a><a href="#papers">Papers</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#community">Community</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div>
+    <h1>Irem Ergun trains large language models</h1>
+    <p class="lead">I’m a machine learning researcher and Senior Member of Technical Staff on the post-training team at Cohere. I work on reinforcement learning, instruction following and long context, with a background in cryptography and federated learning.</p>
+    <div class="acts"><a class="btn y" href="#papers">Read the papers</a><a class="btn" href="https://scholar.google.com/citations?user=atb9aqoAAAAJ&hl=en">Google Scholar</a></div>
+  </div>
+  <figure class="box">
+    <svg id="poster" viewBox="0 0 800 800" role="img" aria-label="Poster of geometric shapes spelling IREM">
+      <defs>
+        <clipPath id="sq"><rect x="-50" y="-50" width="100" height="100"/></clipPath>
+        <g id="art">
+          <rect width="400" height="400" fill="#f8ce46"/>
+          <g fill="#181818"><rect x="50" y="50" width="300" height="76"/><rect x="50" y="274" width="300" height="76"/><rect x="145" y="50" width="110" height="300"/></g>
+          <g transform="translate(400)">
+            <rect width="400" height="400" fill="#d1452f"/>
+            <path d="M190 200H250L350 350H235L160 240Z" fill="#181818"/>
+            <path d="M50 50H245A95 95 0 0 1 245 240H160V350H50Z" fill="#f4efe8"/>
+            <circle cx="236" cy="145" r="42" fill="#f8ce46"/>
+          </g>
+          <g transform="translate(0 400)">
+            <rect width="400" height="400" fill="#2350e8"/>
+            <path d="M350 50V126H200A74 74 0 0 0 200 274H350V350H200A150 150 0 0 1 200 50Z" fill="#f4efe8"/>
+            <rect x="90" y="164" width="210" height="72" fill="#f4efe8"/>
+            <circle cx="300" cy="200" r="36" fill="#f8ce46"/>
+          </g>
+          <g transform="translate(400 400)">
+            <rect width="400" height="400" fill="#f4efe8"/>
+            <path d="M50 50H350L200 262Z" fill="#d1452f"/>
+            <path d="M50 50L140 178V350H50ZM350 50L260 178V350H350Z" fill="#181818"/>
+          </g>
+        </g>
+      </defs>
+      <use class="under" href="#art"/>
+      <g id="tiles"></g>
+    </svg>
+    <figcaption>
+      <span>In secure aggregation, the subject of my federated learning papers, a server learns only the sum of everyone’s updates. One tile alone gives nothing away.</span>
+      <button class="btn" id="mask" type="button">Mask the tiles</button>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="band models" id="models">
+  <h2>Models and data I helped build</h2>
+  <div class="grid4">
+    <article class="model">
+      <svg viewBox="0 0 280 180" aria-hidden="true"><rect width="280" height="180" fill="#f8ce46"/><g fill="#181818" id="dots"></g><circle cx="190" cy="90" r="27" fill="#d1452f" stroke="#181818" stroke-width="4"/></svg>
+      <div><h3>Command R+</h3><p>I identified critical failure modes and generated targeted data to fix them. TIME named the model one of its Best Inventions of 2024.</p><p class="links"><a href="https://time.com/7094931/cohese-command-r/">TIME</a></p></div>
+    </article>
+    <article class="model">
+      <svg viewBox="0 0 280 180" aria-hidden="true"><rect width="280" height="180" fill="#2350e8"/><g fill="none" stroke-width="15"><path d="M0 28H226A20.500 20.500 0 0 1 226 69H54A20.500 20.500 0 0 0 54 110H226A20.500 20.500 0 0 1 226 151H0" stroke="#f4efe8"/><path d="M96 110H186" stroke="#f8ce46"/></g></svg>
+      <div><h3>Command A</h3><p>I provided the long-context, instruction-tuned base model that underlies the Command A lineage. Cohere reports it matches or surpasses GPT-4o across varied tasks.</p><p class="links"><a href="https://cohere.com/blog/command-a">Cohere</a><a href="https://arxiv.org/abs/2504.00698">Report</a></p></div>
+    </article>
+    <article class="model">
+      <svg viewBox="0 0 280 180" aria-hidden="true"><rect width="280" height="180" fill="#d1452f"/><path d="M0 180V0A180 180 0 0 1 180 180Z" fill="#181818"/><path d="M0 180V60A120 120 0 0 1 120 180Z" fill="#f4efe8"/><path d="M0 180V120A60 60 0 0 1 60 180Z" fill="#d1452f"/><path d="M212 34h24v24h24v24h-24v24h-24v-24h-24v-24h24z" fill="#f8ce46"/></svg>
+      <div><h3>Command A+</h3><p>As tech lead I was responsible for improving long-context understanding in this open-source, agentic-first model with native citations and lossless quantization.</p><p class="links"><a href="https://venturebeat.com/technology/cohere-cracks-lossless-quantization-and-native-citations-with-first-full-apache-2-0-licensed-open-model-command-a">VentureBeat</a><a href="https://artificialanalysis.ai/articles/cohere-launches-open-weights-model-command-a-more-than-a-year-since-the-command-a-release">Benchmarks</a></p></div>
+    </article>
+    <article class="model">
+      <svg viewBox="0 0 280 180" aria-hidden="true"><rect width="280" height="180" fill="#d5e0ff"/><path d="M20 90A50 50 0 0 1 120 90Z" fill="#d1452f"/><path d="M90 90A50 50 0 0 0 190 90Z" fill="#181818"/><path d="M160 90A50 50 0 0 1 260 90Z" fill="#2350e8"/><circle cx="70" cy="130" r="22" fill="#f8ce46"/><circle cx="140" cy="50" r="22" fill="#f4efe8"/><circle cx="210" cy="130" r="22" fill="#d1452f"/></svg>
+      <div><h3>Aya</h3><p>I was a core contributor to the Aya dataset and model. The dataset is one of the world’s largest multilingual instruction-tuning resources, published at ACL 2024.</p><p class="links"><a href="https://arxiv.org/abs/2402.06619">Paper</a></p></div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="papers">
+  <h2>Papers</h2>
+  <div class="box" id="plist"></div>
+  <p class="next">In preparation: systematic ways to filter training data for domain-specific model optimization, and a new research direction in federated learning.</p>
+</section>
+
+<section class="band time" id="experience">
+  <h2>Experience and education</h2>
+  <div class="key" id="key"></div>
+  <div class="years" id="years" aria-hidden="true"></div>
+  <div id="jobs"></div>
+</section>
+
+<section class="band" id="projects">
+  <h2>Projects</h2>
+  <div class="proj">
+    <article class="box big">
+      <div><h3>Fair and accessible federated learning</h3><p class="yr">2022–2024, 2025–ongoing</p></div>
+      <div><p>I wrote a beginner-friendly tutorial that drew 10 to 15 participants, and 8 of them became a lasting project team. Under my leadership we built a scalable repository for running federated learning experiments with various algorithms and sparse gradients. It led to a new research direction, now being prepared for submission.</p>
+      <p class="links"><a href="https://github.com/irombie/federated_learning/blob/main/intro_fl.ipynb">Tutorial</a><a href="https://github.com/irombie/inclusive-fl">Repository</a></p></div>
+    </article>
+    <article class="box"><h3>Understanding microaggressions</h3><p class="yr">2021</p><p>The first microaggression classifier in Turkish. I also taught an NLP lecture for the non-profit Delta Analytics with it as the main case study.</p><p class="links"><a href="https://www.youtube.com/watch?v=Z5Cqya0Xbws">Watch the lecture</a></p></article>
+    <article class="box"><h3>Breast cancer classification</h3><p class="yr">January–June 2017</p><p>Semi-supervised learning methods that classify types of breast cancer from genomics data. Selected as the best undergraduate research project of the semester.</p><p class="links"><a href="https://drive.google.com/file/d/0B91Eovpag1g_dTJaMVo2QUNOZEtOa3VMcWNtbUNxUS1EVkJz/view?usp=drive_link&resourcekey=0-2MErZUgxLuY8KXAVtAkq8A">Read about the methods</a></p></article>
+    <article class="box"><h3>Pathy</h3><p class="yr">2016–2017</p><p>A Turkish sentiment analysis platform for Twitter. I came up with the idea, then designed and built it with a team of five. It received Bilkent’s Innovation Award.</p><p class="links"><a href="https://github.com/irombie/PathySeniorProject">Code on GitHub</a></p></article>
+  </div>
+</section>
+
+<section class="band comm" id="community">
+  <h2>Community</h2>
+  <div class="two">
+    <ul class="rows">
+      <li><b>Reviewer</b><span>ICML</span></li>
+      <li><b>Co-organizer</b><span><a href="https://x.com/bbat_TR">Computer Science Research Community in Turkey</a></span></li>
+      <li><b>Speaker, co-organizer</b><span><a href="https://divaconf.com">Diva: Dive into AI Conference</a></span></li>
+      <li><b>Mentor</b><span>STEMWOMEN, empowering women affected by disasters in STEM fields through mentorship and education, and Tech4Youth</span></li>
+      <li><b>Mentor, speaker</b><span>Bilkent University and University of California, Riverside</span></li>
+      <li><b>Judge</b><span><a href="https://www.youtube.com/watch?v=n-NImPiwWRM">AI Hackathon for High School Students</a>, <a href="https://teensinai.com">TeensInAI</a></span></li>
+      <li><b>Speaker</b><span>Events empowering women: MOINWORLD and <a href="https://www.youtube.com/watch?v=Rrlx0RzKAb4">Kadın Yazılımcı</a></span></li>
+    </ul>
+    <aside class="box blog"><svg viewBox="0 0 400 190" aria-hidden="true"><rect width="400" height="190" fill="#d1452f"/><circle cx="120" cy="70" r="42" fill="#f4efe8"/><path d="M120 28a42 42 0 0 1 0 84z" fill="#181818"/><circle cx="280" cy="70" r="42" fill="#f4efe8"/><path d="M280 28a42 42 0 0 1 0 84z" fill="#181818"/><path d="M140 118H260A60 60 0 0 1 140 118Z" fill="#f8ce46"/></svg><div><h3>2cute2tech</h3><p>My blog, where I make technical concepts accessible.</p><a class="btn" href="https://2cute2tech.substack.com">Read it on Substack</a></div></aside>
+  </div>
+</section>
+
+<section class="band" id="honors">
+  <h2>Honors and awards</h2>
+  <ul class="hon">
+    <li style="--c:var(--red);--k:#fff"><h3>TIME Best Inventions of 2024</h3><p>Significant contributor to the recipient, Command R+</p></li>
+    <li style="--c:var(--yellow)"><h3>Global Talent in AI research</h3><p>Endorsed by the Royal Society, UK</p></li>
+    <li><h3>Global Teaching Fellow Scholarship</h3><p>Delta Analytics, San Francisco</p></li>
+    <li><h3>Full scholarship</h3><p>University of California, Riverside</p></li>
+    <li><h3>Merit-based scholarship</h3><p>Bilkent University, Ankara</p></li>
+    <li style="--c:var(--sky)"><h3>Innovation Award</h3><p>Senior project, Bilkent University, Ankara</p></li>
+  </ul>
+</section>
+</main>
+
+<footer class="band" id="contact">
+  <svg viewBox="0 0 400 400" aria-hidden="true"><path d="M400 0V400H0A400 400 0 0 1 400 0Z" fill="#181818"/><path d="M400 200V400H200A200 200 0 0 1 400 200Z" fill="#f8ce46"/></svg>
+  <div class="in">
+    <h2>Get in touch</h2>
+    <p>Send me an email, or find me on LinkedIn and X. My code and publications are on the other profiles.</p>
+    <div class="mail box">
+      <span id="addr" aria-live="polite"><span class="dots" role="img" aria-label="Email address, hidden"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+      <button class="btn y" id="unmask" type="button">Unmask my email</button>
+    </div>
+    <div class="acts">
+      <a class="btn y" href="https://linkedin.com/in/irem-machine-learning-engineer/">LinkedIn</a>
+      <a class="btn y" href="https://x.com/irombie">X, @irombie</a>
+      <a class="btn" href="https://github.com/irombie">GitHub</a>
+      <a class="btn" href="https://scholar.google.com/citations?user=atb9aqoAAAAJ&hl=en">Google Scholar</a>
+      <a class="btn" href="https://dblp.org/pid/309/7104.html">dblp</a>
+      <a class="btn" href="https://www.researchgate.net/profile/Irem-Ergun">ResearchGate</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+/* Poster: 64 crops of one drawing, shuffled and turned when masked */
+const N=8,S=100,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('tiles').innerHTML=Array.from({length:N*N},(_,i)=>{const x=i%N*S+50,y=(i/N|0)*S+50;
+  return `<g class="t"><g clip-path="url(#sq)"><use href="#art" x="${-x}" y="${-y}"/></g><rect x="-50" y="-50" width="100" height="100"/></g>`}).join('');
+const tiles=[...document.querySelectorAll('.t')],home=tiles.map((_,i)=>i);
+const place=(order,turn)=>tiles.forEach((t,i)=>{const p=order[i];t.style.transform=`translate(${p%N*S+50}px,${(p/N|0)*S+50}px) rotate(${turn?(1+Math.random()*3|0)*90:0}deg)`});
+place(home,false);
+let mixed=false,timer;
+$('mask').onclick=()=>{
+  mixed=!mixed;clearTimeout(timer);
+  const o=[...home];
+  if(mixed)for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}
+  place(o,mixed);
+  if(mixed)$('poster').classList.add('mix');
+  else timer=setTimeout(()=>$('poster').classList.remove('mix'),still?0:900);
+  $('mask').textContent=mixed?'Add them up':'Mask the tiles';
+};
+
+/* Command R+ picture: a regular grid with one failure found */
+$('dots').innerHTML=[0,1,2,3,4].flatMap(x=>[0,1,2].filter(y=>!(x==3&&y==1)).map(y=>`<rect x="${22+x*50}" y="${22+y*50}" width="36" height="36"/>`)).join('');
+
+/* Email: stored scrambled, put together only on a click, so it is never in the page source */
+let mail='';
+$('unmask').onclick=async()=>{
+  const b=$('unmask');
+  if(!mail){
+    mail=String.fromCharCode(...[76,94,86,87,45,45,61,49,40,10,107,85,84,33,46,34,123,63,12,71].map((c,i)=>c^(37+i*7%64)));
+    const a=document.createElement('a');a.href='mail'+'to:'+mail;a.textContent=mail;
+    $('addr').replaceChildren(a);b.textContent='Copy';return;
+  }
+  try{await navigator.clipboard.writeText(mail);b.textContent='Copied'}
+  catch{getSelection().selectAllChildren($('addr'));b.textContent='Selected, press copy'}
+  setTimeout(()=>b.textContent='Copy',2000);
+};
+
+const me='<b>I.&nbsp;Ergün</b>',R='var(--red);--k:#fff',B='var(--blue);--k:#fff',Y='var(--yellow)',K='var(--sky)';
+const papers=[
+ ['NeurIPS','2025, and EWRL 2025',R,'ShiQ: Bringing back Bellman to LLMs',`P. Clavier, N. Grinsztajn, R. Avalos, Y. Flet-Berliac, ${me}, O. D. Domingues, E. Tarassov, O. Pietquin, P. H. Richemond, F. Strub, M. Geist`,'OpenReview','https://openreview.net/forum?id=QvV8oF08HA'],
+ ['arXiv','2025',K,'Command A: An Enterprise-Ready Large Language Model','Team Cohere','arXiv','https://arxiv.org/abs/2504.00698'],
+ ['ACL','2024',B,'Aya Dataset: An Open-Access Collection for Multilingual Instruction Tuning',`M. Singh, F. Vargus, D. D’Souza … ${me} … A. Üstün, M. Fadaee, S. Hooker (33 authors)`,'arXiv','https://arxiv.org/abs/2402.06619'],
+ ['IEEE GLOBECOM','2022',Y,'Communication-Efficient Secure Aggregation for Federated Learning',`${me}, H. U. Sami, B. Güler`,'IEEE Xplore','https://ieeexplore.ieee.org/document/10001481'],
+ ['ICLR','2022, Socially Responsible ML Workshop',Y,'Secure Aggregation for Privacy-Aware Federated Learning with Limited Resources',`${me}, H. U. Sami, B. Güler`,'PDF','https://download.huan-zhang.com/events/srml2022/accepted/ergun22secure.pdf'],
+ ['arXiv','2021',K,'Sparsified Secure Aggregation for Privacy-Preserving Federated Learning',`${me}, H. U. Sami, B. Güler`,'arXiv','https://arxiv.org/abs/2112.12872'],
+];
+$('plist').innerHTML=papers.map(([v,y,c,t,a,l,u])=>`<article class="paper"><div class="venue" style="--c:${c}">${v}<span>${y}</span></div><div class="m"><h3>${t}</h3><p>${a}</p></div><p class="links go"><a href="${u}" aria-label="${t}, ${l}">${l}</a></p></article>`).join('');
+
+/* Timeline: each bar sits at its real dates on a 2013 to 2027 scale */
+const kinds={work:['Industry','var(--red)'],study:['Study and research','var(--blue)'],teach:['Teaching','var(--yellow)']};
+const mark=k=>k=='teach'?'<svg class="shape teach" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.500L15 14.500H1Z" fill="#f8ce46" stroke="#181818" stroke-width="2"/></svg>':`<i class="shape ${k}" style="--c:${kinds[k][1]}"></i>`;
+$('key').innerHTML=Object.keys(kinds).map(k=>`<span>${mark(k)}${kinds[k][0]}</span>`).join('');
+const A=2013,Z=2027,pc=y=>(y-A)/(Z-A)*100,m=(y,mo)=>y+(mo-1)/12,d=new Date(),now=Math.min(Z,d.getFullYear()+(d.getMonth()+d.getDate()/31)/12);
+$('years').innerHTML=[0,1,2,3,4,5,6].map(i=>`<span style="left:${pc(A+i*2)}%">${A+i*2}</span>`).join('');
+const jobs=[
+ ['work','Cohere','Senior Member of Technical Staff, Post-Training. Remote','January 2023 – present',m(2023,1),now,[
+  'Member of Technical Staff from 2023 to 2025, promoted to Senior in January 2026.',
+  'Improved instruction following and long-context performance of Cohere’s models through data curation, reinforcement learning and targeted training strategies.',
+  'Researched and improved offline and online RL algorithms, contributing to a NeurIPS 2025 publication.']],
+ ['teach','Sabancı University and Hacettepe University','Guest Lecturer. Turkey','2024 – ongoing',2024,now,['Invited lectures on machine learning and LLM training.','Designed homework assignments.']],
+ ['study','University of California, Riverside','M.Sc., Computer Science. USA','September 2018 – December 2022',m(2018,9),2023,[
+  'Advanced to Ph.D. candidacy before moving to industry LLM research.',
+  'Theoretical cryptography, 2018–2020. Made significant progress on a key conjecture toward constructing optimal non-malleable codes (<a href="https://cs.ucr.edu/~iergu001/paper.pdf">the work</a>) as part of the <a href="https://sra2.github.io/cstweb/">CS theory group</a>.',
+  'Privacy-preserving, efficient, distributed ML, 2021–2022. Published at IEEE GLOBECOM and ICLR SRML, and supervised 5 undergraduate researchers.',
+  'Teaching assistant for 200+ students in Algorithms, Web Development and Discrete Math.']],
+ ['work','BoardClic','Machine Learning Consultant. Stockholm, Sweden','May – August 2021',m(2021,5),m(2021,9),['Worked with non-technical stakeholders to find AI-based productivity opportunities.','Designed an NLP-based data aggregator that unified heterogeneous datasets and made annotation 4x faster, and led the engineering team through implementation.']],
+ ['teach','Delta Analytics','Global Teaching Fellow. Remote','January – September 2021',m(2021,1),m(2021,10),['One of eight fellows selected from across the globe to learn how to teach machine learning.','Researched and presented on <a href="https://www.youtube.com/watch?v=Z5Cqya0Xbws">detecting microaggressions in Turkish using NLP</a>.']],
+ ['work','Comodo','Software Engineer, ML. Ankara, Turkey','September 2017 – March 2018',m(2017,9),m(2018,4),['Implemented state-of-the-art ML-based malware detection in a team of 10.','Proposed and maintained the continuous integration pipeline.']],
+ ['work','Apps and Opsgenie','Freelance iOS Engineer. Ankara, Turkey','August 2015 – September 2017',m(2015,8),m(2017,10),['Built and maintained iOS applications in Objective-C and Swift for both companies. Opsgenie was later acquired by Atlassian.']],
+ ['study','Bilkent University','B.Sc., Computer Science. Ankara, Turkey','September 2013 – June 2017',m(2013,9),m(2017,7),['Undergraduate research assistant on breast cancer subtype detection using semi-supervised learning.','Teaching assistant for 300+ students in Introduction to Algorithms, Introduction to Programming with Java and an Artificial Intelligence Summer Camp for high school students.']],
+];
+$('jobs').innerHTML=jobs.map(([k,o,r,w,a,b,l])=>`<article class="job"><div class="track" aria-hidden="true"><i style="--c:${kinds[k][1]};left:${pc(a)}%;width:${pc(b)-pc(a)}%"></i></div><div class="row"><div><h3 class="kind">${mark(k)}<span>${o}</span></h3><p class="when">${w}</p><p class="role">${r}</p></div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
+}
+</script>
+</body>
+</html>
