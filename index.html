@@ -360,7 +360,7 @@ $('key').innerHTML=Object.keys(kinds).map(k=>`<span>${mark(k)}${kinds[k][0]}</sp
 const A=2013,Z=2027,pc=y=>(y-A)/(Z-A)*100,m=(y,mo)=>y+(mo-1)/12,d=new Date(),now=Math.min(Z,d.getFullYear()+(d.getMonth()+d.getDate()/31)/12);
 $('years').innerHTML=[0,1,2,3,4,5,6].map(i=>`<span style="left:${pc(A+i*2)}%">${A+i*2}</span>`).join('');
 const jobs=[
- ['work','Cohere','Senior Member of Technical Staff, Post-Training. Remote','January 2023 – present',m(2023,1),now,[
+ ['work','Cohere','Senior Member of Technical Staff, Post-Training. London, UK','January 2023 – present',m(2023,1),now,[
   'Member of Technical Staff from 2023 to 2025, promoted to Senior in January 2026.',
   'Improved instruction following and long-context performance of Cohere’s models through data curation, reinforcement learning and targeted training strategies.',
   'Researched and improved offline and online RL algorithms, contributing to a NeurIPS 2025 publication.']],
