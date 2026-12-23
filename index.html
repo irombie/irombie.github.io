@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Irem Ergun</title>
-<meta name="claude:search" content="Personal website and portfolio of Irem Ergun, a machine learning researcher. Covers language models, papers, a career timeline, projects, music releases, community work and contact links. Bauhaus look: warm paper ground, black outlines, hard shadows and red, yellow and blue shapes, with a tile poster that scrambles and reassembles.">
+<meta name="claude:search" content="Personal website and portfolio of Irem Ergun, a machine learning researcher. Covers language models, papers, a career timeline, projects, music releases with a Spotify player, community work and contact links. Bauhaus look: warm paper ground, black outlines, hard shadows and red, yellow and blue shapes, with a tile poster that scrambles and reassembles.">
 <meta name="description" content="Irem Ergun is a machine learning researcher working on large language model post-training, reinforcement learning and federated learning, and a musician who releases songs as irombie.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -112,6 +112,8 @@ figcaption{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-
 .mtop p{font-size:18px;max-width:36em}
 .mtop .acts{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
 .btn.k{background:var(--ink);color:var(--paper)}
+.player{margin-top:28px;background:var(--ink);line-height:0}
+.player iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}
 .rec svg,.single svg{display:block;width:100%}
 .sub{font:700 24px var(--head);letter-spacing:-.02em;margin-bottom:18px}
 .singles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-bottom:clamp(40px,5vw,60px)}
@@ -281,6 +283,7 @@ footer>svg{position:absolute;right:0;bottom:0;height:100%;width:auto}
       <h2>Music</h2>
       <p class="as">As irombie</p>
       <p>irombie is my sonic alter ego. I write songs that turn raw emotion and honesty into sound, moving between rock, rap and electronic music. They are intense and cinematic, about transformation, memory and liberation.</p>
+      <div class="box player"><iframe title="irombie on Spotify, top tracks player" src="https://open.spotify.com/embed/artist/3Siu6zpJuUfFdZn6wHF30j?utm_source=generator&amp;theme=0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
       <div class="acts"><a class="btn k" href="https://open.spotify.com/artist/3Siu6zpJuUfFdZn6wHF30j">Listen on Spotify</a></div>
     </div>
     <figure class="box rec">
